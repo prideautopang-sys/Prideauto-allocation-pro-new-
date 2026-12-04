@@ -61,7 +61,7 @@ const LogoUploader: React.FC<LogoUploaderProps> = ({ logo, userRole, onLogoUpdat
   };
 
   const UploaderIcon = () => (
-      <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-md">
+      <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-[14px]">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
@@ -70,12 +70,12 @@ const LogoUploader: React.FC<LogoUploaderProps> = ({ logo, userRole, onLogoUpdat
 
   return (
     <div 
-      className={`relative group flex items-center space-x-3 ${isExecutive ? 'cursor-pointer' : ''}`}
+      className={`neu-logo-frame relative group flex items-center space-x-3 ${isExecutive ? 'cursor-pointer' : ''}`}
       onClick={handleLogoClick}
       title={isExecutive ? 'Click to upload new logo' : ''}
     >
       {logo ? (
-        <img src={logo} alt="Company Logo" className="h-10 object-contain" />
+        <img src={logo} alt="Company Logo" className="h-9 object-contain" />
       ) : (
         <div className="flex flex-row items-baseline justify-center space-x-1.5">
           <span className="font-bold text-gray-800 dark:text-gray-200 text-2xl">PRIDE</span>
@@ -84,7 +84,7 @@ const LogoUploader: React.FC<LogoUploaderProps> = ({ logo, userRole, onLogoUpdat
       )}
       {isExecutive && !isUploading && <UploaderIcon />}
       {isUploading && (
-          <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center rounded-md">
+          <div className="absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center rounded-[14px]">
                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
           </div>
       )}

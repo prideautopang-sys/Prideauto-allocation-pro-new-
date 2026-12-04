@@ -37,7 +37,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ logo }) => {
       <div className="w-full max-w-md mx-auto z-10">
         <div className="bg-white/70 dark:bg-gray-800/60 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl w-full border border-white/50 dark:border-gray-700/50">
           <div className="flex justify-center mb-8">
-             {logo ? (
+            <div className="neu-logo-frame-lg inline-flex items-center justify-center">
+              {logo ? (
                 <img src={logo} alt="Company Logo" className="max-h-24 object-contain transition-transform hover:scale-105 duration-300" />
               ) : (
                 <div className="p-2">
@@ -47,6 +48,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ logo }) => {
                   </div>
                 </div>
               )}
+            </div>
           </div>
 
           <div className="text-center mb-10">
