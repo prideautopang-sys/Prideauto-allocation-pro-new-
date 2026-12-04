@@ -295,42 +295,51 @@ const LoadingAnimation: React.FC<LoadingAnimationProps> = ({
           </div>
         );
 
-      case 'orbital-spinner':
+      case 'orbital-spinner': {
+        const orbitPath = 'M 4,22 A 18,6.5 0 1,0 40,22 A 18,6.5 0 1,0 4,22';
+        const orbits = [
+          { angle: 0, dur: '1.5s', begin: '0s', delay: '0s' },
+          { angle: 60, dur: '1.5s', begin: '-0.5s', delay: '-0.5s' },
+          { angle: -60, dur: '1.5s', begin: '-1s', delay: '-1s' },
+        ];
         return (
-          <div className="relative w-11 h-11 flex items-center justify-center">
-            <svg className="w-11 h-11 overflow-visible" viewBox="0 0 44 44" fill="none">
-              <g transform="rotate(35 22 22)">
-                <ellipse cx="22" cy="22" rx="18" ry="7" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.75" />
-                <ellipse
-                  cx="22"
-                  cy="22"
-                  rx="18"
-                  ry="7"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeDasharray="24 60"
-                  style={{ transformOrigin: '22px 22px', animation: 'la-spin 1.2s linear infinite' }}
-                />
-              </g>
-              <g transform="rotate(-35 22 22)">
-                <ellipse cx="22" cy="22" rx="18" ry="7" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.75" />
-                <ellipse
-                  cx="22"
-                  cy="22"
-                  rx="18"
-                  ry="7"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeDasharray="24 60"
-                  style={{ transformOrigin: '22px 22px', animation: 'la-spin-reverse 1.2s linear infinite' }}
-                />
-              </g>
-              <circle cx="22" cy="22" r="2.2" fill="currentColor" />
+          <div className="relative w-12 h-12 flex items-center justify-center">
+            <svg className="w-12 h-12 overflow-visible" viewBox="0 0 44 44" fill="none">
+              {orbits.map((orbit, idx) => (
+                <g key={idx} transform={`rotate(${orbit.angle} 22 22)`}>
+                  <path
+                    d={orbitPath}
+                    stroke="currentColor"
+                    strokeOpacity="0.22"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d={orbitPath}
+                    pathLength={100}
+                    stroke="currentColor"
+                    strokeOpacity="0.65"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeDasharray="18 82"
+                    style={{
+                      animation: `la-orbit-arc ${orbit.dur} linear ${orbit.delay} infinite`,
+                    }}
+                  />
+                  <circle r="2.3" fill="currentColor">
+                    <animateMotion
+                      dur={orbit.dur}
+                      begin={orbit.begin}
+                      repeatCount="indefinite"
+                      path={orbitPath}
+                    />
+                  </circle>
+                </g>
+              ))}
+              <circle cx="22" cy="22" r="3.2" fill="currentColor" />
             </svg>
           </div>
         );
+      }
 
       default:
         return (
