@@ -27,6 +27,13 @@ import LoadingAnimation, {
   saveLocalLoadingAnimation,
   isValidLoadingAnimation,
 } from './components/LoadingAnimation';
+import {
+  UiThemeType,
+  getStoredUiTheme,
+  saveLocalUiTheme,
+  isValidUiTheme,
+  applyUiThemeToDocument,
+} from './lib/uiTheme';
 
 
 type View = 'allocation' | 'stock' | 'testdrive' | 'matching' | 'stats' | 'sold' | 'settings' | 'users' | 'salespersons' | 'export';
@@ -72,6 +79,7 @@ const App: React.FC = () => {
   const [allSalespersons, setAllSalespersons] = useState<Salesperson[]>([]);
   const [logo, setLogo] = useState<string | null>(null);
   const [loadingAnimation, setLoadingAnimation] = useState<LoadingAnimationType>(() => getStoredLoadingAnimation());
+  const [uiTheme, setUiTheme] = useState<UiThemeType>(() => getStoredUiTheme());
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -113,6 +121,10 @@ const App: React.FC = () => {
     setActiveFilters(initialFilters);
   }, [activeView]);
 
+  useEffect(() => {
+    applyUiThemeToDocument(uiTheme);
+  }, [uiTheme]);
+
   const fetchLogo = useCallback(async () => {
     try {
         const res = await fetch('/api/assets/logo');
@@ -125,6 +137,10 @@ const App: React.FC = () => {
                 setLoadingAnimation(data.loadingAnimation);
                 saveLocalLoadingAnimation(data.loadingAnimation);
             }
+            if (isValidUiTheme(data.uiTheme)) {
+                setUiTheme(data.uiTheme);
+                saveLocalUiTheme(data.uiTheme);
+            }
         }
     } catch (err) {
         console.error("Failed to fetch logo", err);
@@ -134,6 +150,12 @@ const App: React.FC = () => {
   const handleLoadingAnimationChange = useCallback((animation: LoadingAnimationType) => {
     setLoadingAnimation(animation);
     saveLocalLoadingAnimation(animation);
+  }, []);
+
+  const handleUiThemeChange = useCallback((theme: UiThemeType) => {
+    setUiTheme(theme);
+    saveLocalUiTheme(theme);
+    applyUiThemeToDocument(theme);
   }, []);
 
   const fetchData = useCallback(async () => {
@@ -722,7 +744,7 @@ const App: React.FC = () => {
   if (isAuthLoading) {
      return (
         <div className="flex flex-col justify-center items-center h-screen bg-slate-50 dark:bg-slate-900 gap-5">
-            <LoadingAnimation type={loadingAnimation} size="lg" />
+            <LoadingAnimation type={loadingAnimation} size="lg" uiTheme={uiTheme} />
         </div>
      );
   }
@@ -735,7 +757,7 @@ const App: React.FC = () => {
     if (isLoading) {
        return (
         <div className="flex flex-col items-center justify-center p-16 gap-5">
-            <LoadingAnimation type={loadingAnimation} size="lg" />
+            <LoadingAnimation type={loadingAnimation} size="lg" uiTheme={uiTheme} />
             <div className="text-gray-500 dark:text-gray-400 font-medium">Loading data...</div>
         </div>
        );
@@ -813,10 +835,12 @@ const App: React.FC = () => {
             token={token || ''}
             loadingAnimation={loadingAnimation}
             onLoadingAnimationChange={handleLoadingAnimationChange}
+            uiTheme={uiTheme}
+            onUiThemeChange={handleUiThemeChange}
           />
         );
       case 'users':
-        return <UserManagementPage token={token} currentUser={{ id: user.id, role: user.role }} onBack={() => setActiveView('settings')} loadingAnimation={loadingAnimation} />;
+        return <UserManagementPage token={token} currentUser={{ id: user.id, role: user.role }} onBack={() => setActiveView('settings')} loadingAnimation={loadingAnimation} uiTheme={uiTheme} />;
       case 'salespersons':
         return <SalespersonManagementPage token={token} salespersons={allSalespersons} onDataChange={fetchData} onBack={() => setActiveView('settings')} />;
       case 'export':

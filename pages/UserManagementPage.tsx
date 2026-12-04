@@ -5,15 +5,17 @@ import UserTable from '../components/UserTable';
 import UserFormModal from '../components/UserFormModal';
 import ConfirmUserDeleteModal from '../components/ConfirmUserDeleteModal';
 import LoadingAnimation, { LoadingAnimationType, getStoredLoadingAnimation } from '../components/LoadingAnimation';
+import { UiThemeType } from '../lib/uiTheme';
 
 interface UserManagementPageProps {
   token: string | null;
   currentUser: { id: string; role: string };
   onBack: () => void;
   loadingAnimation?: LoadingAnimationType;
+  uiTheme?: UiThemeType;
 }
 
-const UserManagementPage: React.FC<UserManagementPageProps> = ({ token, currentUser, onBack, loadingAnimation }) => {
+const UserManagementPage: React.FC<UserManagementPageProps> = ({ token, currentUser, onBack, loadingAnimation, uiTheme }) => {
   const [users, setUsers] = useState<AppUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -112,7 +114,7 @@ const UserManagementPage: React.FC<UserManagementPageProps> = ({ token, currentU
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 gap-4">
-        <LoadingAnimation type={loadingAnimation || getStoredLoadingAnimation()} size="md" />
+        <LoadingAnimation type={loadingAnimation || getStoredLoadingAnimation()} size="md" uiTheme={uiTheme} />
         <div className="text-gray-500 dark:text-gray-400 text-sm font-medium">Loading users...</div>
       </div>
     );

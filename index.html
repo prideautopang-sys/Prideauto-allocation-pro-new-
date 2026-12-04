@@ -74,7 +74,159 @@
         0% { stroke-dashoffset: 18; }
         100% { stroke-dashoffset: -82; }
       }
+
+      /* === Neumorphism Theme (Soft Ice-Blue & Cornflower Accent) === */
+      html[data-ui-theme="neumorphism"] body,
+      html[data-ui-theme="neumorphism"] .min-h-screen {
+        background: #eaf1f8 !important;
+        background-image: none !important;
+        color: #3e4c5e !important;
+      }
+
+      html[data-ui-theme="neumorphism"] nav {
+        background: rgba(234, 241, 248, 0.92) !important;
+        border-color: rgba(255, 255, 255, 0.7) !important;
+        box-shadow: 0 6px 18px rgba(173, 192, 214, 0.38) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] header {
+        background: #edf3fa !important;
+        border-color: rgba(173, 192, 214, 0.25) !important;
+        box-shadow: 0 4px 14px rgba(173, 192, 214, 0.28) !important;
+      }
+
+      /* Extruded Neumorphic Cards & Containers */
+      html[data-ui-theme="neumorphism"] .bg-white:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-white\/70:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-white\/80:not(.neu-ignore) {
+        background-color: #edf3fa !important;
+        border-color: rgba(255, 255, 255, 0.75) !important;
+        color: #3e4c5e;
+      }
+
+      html[data-ui-theme="neumorphism"] .shadow-sm:not(.neu-ignore):not(input):not(select):not(textarea),
+      html[data-ui-theme="neumorphism"] .shadow:not(.neu-ignore):not(input):not(select):not(textarea),
+      html[data-ui-theme="neumorphism"] .shadow-md:not(.neu-ignore):not(input):not(select):not(textarea),
+      html[data-ui-theme="neumorphism"] .shadow-lg:not(.neu-ignore):not(input):not(select):not(textarea),
+      html[data-ui-theme="neumorphism"] .shadow-xl:not(.neu-ignore):not(input):not(select):not(textarea),
+      html[data-ui-theme="neumorphism"] .shadow-2xl:not(.neu-ignore):not(input):not(select):not(textarea) {
+        box-shadow: -6px -6px 14px rgba(255, 255, 255, 0.92), 6px 6px 14px rgba(173, 192, 214, 0.52) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .hover\:shadow-md:not(.neu-ignore):hover,
+      html[data-ui-theme="neumorphism"] .hover\:shadow-lg:not(.neu-ignore):hover {
+        box-shadow: -8px -8px 18px rgba(255, 255, 255, 0.96), 8px 8px 18px rgba(168, 188, 212, 0.58) !important;
+      }
+
+      /* Soft Recessed Wells & Inputs */
+      html[data-ui-theme="neumorphism"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] select:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] textarea:not(.neu-ignore) {
+        background-color: #e4edf6 !important;
+        border-color: rgba(255, 255, 255, 0.65) !important;
+        color: #3e4c5e !important;
+        box-shadow: inset 3px 3px 6px rgba(173, 192, 214, 0.46), inset -3px -3px 6px rgba(255, 255, 255, 0.88) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] input::placeholder,
+      html[data-ui-theme="neumorphism"] textarea::placeholder {
+        color: #8898ab !important;
+      }
+
+      /* Soft Surfaces inside cards */
+      html[data-ui-theme="neumorphism"] .bg-slate-50:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-gray-50:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-gray-50\/70:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-slate-50\/80:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-gray-100:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-slate-100:not(.neu-ignore) {
+        background-color: #e6eef7 !important;
+      }
+
+      /* Headings & Typography */
+      html[data-ui-theme="neumorphism"] .text-gray-900:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-slate-800:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-gray-800:not(.neu-ignore) {
+        color: #3b495c !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .text-gray-600:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-gray-700:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-slate-600:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-slate-500:not(.neu-ignore) {
+        color: #55667a !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .text-gray-500:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-gray-400:not(.neu-ignore) {
+        color: #798a9f !important;
+      }
+
+      /* Cornflower-Blue Accent (#5588e2) matching Reference Image */
+      html[data-ui-theme="neumorphism"] .bg-sky-600:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-sky-500:not(.neu-ignore) {
+        background: linear-gradient(145deg, #6293ea, #4c7ed8) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+        box-shadow: 4px 4px 10px rgba(85, 136, 226, 0.32), -3px -3px 8px rgba(255, 255, 255, 0.8) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .bg-sky-600:not(.neu-ignore):hover,
+      html[data-ui-theme="neumorphism"] .hover\:bg-sky-700:not(.neu-ignore):hover {
+        background: linear-gradient(145deg, #5688e2, #4173ce) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .text-sky-600:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-sky-700:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .text-sky-500:not(.neu-ignore) {
+        color: #5588e2 !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .bg-sky-100:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-sky-50:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .bg-sky-50\/70:not(.neu-ignore) {
+        background-color: #e4edf8 !important;
+        box-shadow: inset 2px 2px 5px rgba(173, 192, 214, 0.42), inset -2px -2px 5px rgba(255, 255, 255, 0.85) !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .border-sky-500:not(.neu-ignore) {
+        border-color: #5588e2 !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .bg-gradient-to-r.from-sky-500.to-indigo-600 {
+        background: linear-gradient(135deg, #6495ed 0%, #5588e2 55%, #6b80e6 100%) !important;
+        box-shadow: -6px -6px 14px rgba(255, 255, 255, 0.85), 8px 8px 18px rgba(112, 145, 205, 0.42) !important;
+      }
+
+      /* Tables & Dividers */
+      html[data-ui-theme="neumorphism"] table thead,
+      html[data-ui-theme="neumorphism"] table tr.odd\:bg-white {
+        background-color: #edf3fa !important;
+      }
+
+      html[data-ui-theme="neumorphism"] table tr.even\:bg-gray-50 {
+        background-color: #e6eef7 !important;
+      }
+
+      html[data-ui-theme="neumorphism"] .border-gray-100:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .border-gray-200:not(.neu-ignore),
+      html[data-ui-theme="neumorphism"] .border-gray-300:not(.neu-ignore) {
+        border-color: rgba(186, 204, 224, 0.45) !important;
+      }
+
+      /* Ensure white text stays white inside colored gradient/solid buttons */
+      html[data-ui-theme="neumorphism"] .text-white {
+        color: #ffffff !important;
+      }
     </style>
+    <script>
+      try {
+        var savedUiTheme = localStorage.getItem('app_ui_theme');
+        if (savedUiTheme === 'neumorphism' || savedUiTheme === 'original') {
+          document.documentElement.dataset.uiTheme = savedUiTheme;
+        }
+      } catch (e) {}
+    </script>
 <script type="importmap">
 {
   "imports": {

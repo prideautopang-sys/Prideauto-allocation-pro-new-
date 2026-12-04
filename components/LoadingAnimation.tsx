@@ -1,4 +1,5 @@
 import React from 'react';
+import { UiThemeType, getStoredUiTheme } from '../lib/uiTheme';
 
 export type LoadingAnimationType =
   | 'three-dots'
@@ -71,6 +72,7 @@ export const saveLocalLoadingAnimation = (animation: LoadingAnimationType) => {
 interface LoadingAnimationProps {
   type?: LoadingAnimationType;
   size?: 'sm' | 'md' | 'lg';
+  uiTheme?: UiThemeType;
   className?: string;
 }
 
@@ -83,8 +85,15 @@ const SCALE_MAP = {
 const LoadingAnimation: React.FC<LoadingAnimationProps> = ({
   type = DEFAULT_LOADING_ANIMATION,
   size = 'md',
-  className = 'text-sky-600 dark:text-sky-400',
+  uiTheme,
+  className,
 }) => {
+  const activeUiTheme = uiTheme || getStoredUiTheme();
+  const themeColorClass =
+    activeUiTheme === 'neumorphism'
+      ? 'text-[#5588e2]'
+      : 'text-sky-600 dark:text-sky-400';
+  const resolvedClassName = className ?? themeColorClass;
   const scale = SCALE_MAP[size];
 
   const renderAnimation = () => {
@@ -351,7 +360,7 @@ const LoadingAnimation: React.FC<LoadingAnimationProps> = ({
 
   return (
     <div
-      className={`inline-flex items-center justify-center ${className}`}
+      className={`inline-flex items-center justify-center ${resolvedClassName}`}
       style={{ transform: `scale(${scale})` }}
       aria-label={`Loading (${type})`}
     >
