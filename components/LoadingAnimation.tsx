@@ -1,0 +1,354 @@
+import React from 'react';
+
+export type LoadingAnimationType =
+  | 'three-dots'
+  | 'bouncing-dots'
+  | 'pulse-dots'
+  | 'square-grid'
+  | 'ring-spinner'
+  | 'arc-spinner'
+  | 'radial-rays'
+  | 'sunburst-spinner'
+  | 'pac-man'
+  | 'chasing-dots'
+  | 'wave'
+  | 'equalizer'
+  | 'bar-loader'
+  | 'orbiting-dots'
+  | 'orbital-spinner';
+
+export interface LoadingAnimationOption {
+  id: LoadingAnimationType;
+  name: string;
+}
+
+export const DEFAULT_LOADING_ANIMATION: LoadingAnimationType = 'ring-spinner';
+
+export const LOADING_ANIMATIONS: LoadingAnimationOption[] = [
+  { id: 'three-dots', name: 'Three Dots' },
+  { id: 'bouncing-dots', name: 'Bouncing Dots' },
+  { id: 'pulse-dots', name: 'Pulse Dots' },
+  { id: 'square-grid', name: 'Square Grid' },
+  { id: 'ring-spinner', name: 'Ring Spinner' },
+  { id: 'arc-spinner', name: 'Arc Spinner' },
+  { id: 'radial-rays', name: 'Radial Rays' },
+  { id: 'sunburst-spinner', name: 'Sunburst Spinner' },
+  { id: 'pac-man', name: 'Pac-Man' },
+  { id: 'chasing-dots', name: 'Chasing Dots Loader' },
+  { id: 'wave', name: 'Wave' },
+  { id: 'equalizer', name: 'Equalizer' },
+  { id: 'bar-loader', name: 'Bar Loader' },
+  { id: 'orbiting-dots', name: 'Orbiting Dots' },
+  { id: 'orbital-spinner', name: 'Orbital Spinner' },
+];
+
+const STORAGE_KEY = 'app_loading_animation';
+
+export const isValidLoadingAnimation = (val: unknown): val is LoadingAnimationType => {
+  return typeof val === 'string' && LOADING_ANIMATIONS.some((item) => item.id === val);
+};
+
+export const getStoredLoadingAnimation = (): LoadingAnimationType => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isValidLoadingAnimation(saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return DEFAULT_LOADING_ANIMATION;
+};
+
+export const saveLocalLoadingAnimation = (animation: LoadingAnimationType) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, animation);
+  } catch {
+    // Ignore storage write errors
+  }
+};
+
+interface LoadingAnimationProps {
+  type?: LoadingAnimationType;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+const SCALE_MAP = {
+  sm: 0.85,
+  md: 1,
+  lg: 1.35,
+};
+
+const LoadingAnimation: React.FC<LoadingAnimationProps> = ({
+  type = DEFAULT_LOADING_ANIMATION,
+  size = 'md',
+  className = 'text-sky-600 dark:text-sky-400',
+}) => {
+  const scale = SCALE_MAP[size];
+
+  const renderAnimation = () => {
+    switch (type) {
+      case 'three-dots':
+        return (
+          <div className="flex items-center justify-center gap-1.5">
+            {[0, 0.16, 0.32].map((delay, i) => (
+              <span
+                key={i}
+                className="w-3 h-3 rounded-full bg-current"
+                style={{ animation: `la-three-dots 1.2s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'bouncing-dots':
+        return (
+          <div className="flex items-center justify-center gap-1.5 pt-1">
+            {[0, 0.15, 0.3].map((delay, i) => (
+              <span
+                key={i}
+                className="w-3 h-3 rounded-full bg-current"
+                style={{ animation: `la-bounce 0.9s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'pulse-dots':
+        return (
+          <div className="flex items-center justify-center gap-2">
+            {[0, 0.25, 0.5].map((delay, i) => (
+              <span
+                key={i}
+                className="w-3 h-3 rounded-full bg-current"
+                style={{ animation: `la-pulse-dots 1.2s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'square-grid': {
+        const delays = [0, 0.15, 0.3, 0.15, 0.3, 0.45, 0.3, 0.45, 0.6];
+        return (
+          <div className="grid grid-cols-3 gap-1 w-9 h-9 place-items-center">
+            {delays.map((delay, i) => (
+              <span
+                key={i}
+                className="w-2.5 h-2.5 rounded-full bg-current"
+                style={{ animation: `la-square-grid 1.2s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+      }
+
+      case 'ring-spinner':
+        return (
+          <div className="w-10 h-10 rounded-full border-[3.5px] border-current/20 border-t-current"
+               style={{ animation: 'la-spin 0.85s linear infinite' }} />
+        );
+
+      case 'arc-spinner':
+        return (
+          <svg
+            className="w-10 h-10"
+            viewBox="0 0 40 40"
+            fill="none"
+            style={{ animation: 'la-spin 0.9s linear infinite' }}
+          >
+            <circle
+              cx="20"
+              cy="20"
+              r="15"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray="68 28"
+            />
+          </svg>
+        );
+
+      case 'radial-rays':
+        return (
+          <div className="relative w-10 h-10">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute left-1/2 top-0 w-1 h-2.5 -ml-0.5 rounded-full bg-current origin-[50%_20px]"
+                style={{
+                  transform: `rotate(${i * 45}deg)`,
+                  animation: `la-ray-fade 0.8s linear ${i * 0.1}s infinite`,
+                }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'sunburst-spinner':
+        return (
+          <div
+            className="relative w-11 h-11 flex items-center justify-center"
+            style={{ animation: 'la-sunburst-pulse 2s ease-in-out infinite' }}
+          >
+            <span className="w-4 h-4 rounded-full bg-current opacity-90" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute left-1/2 top-0.5 w-1 h-2.5 -ml-0.5 rounded-full bg-current origin-[50%_20px]"
+                style={{
+                  transform: `rotate(${i * 30}deg)`,
+                  opacity: i % 2 === 0 ? 0.9 : 0.45,
+                }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'pac-man':
+        return (
+          <div className="relative flex items-center justify-center w-16 h-10">
+            <div className="relative w-7 h-7 shrink-0 z-10">
+              <div
+                className="absolute top-0 left-0 w-7 h-3.5 rounded-t-full bg-current origin-bottom"
+                style={{ animation: 'la-pacman-top 0.45s ease-in-out infinite' }}
+              />
+              <div
+                className="absolute bottom-0 left-0 w-7 h-3.5 rounded-b-full bg-current origin-top"
+                style={{ animation: 'la-pacman-bottom 0.45s ease-in-out infinite' }}
+              />
+            </div>
+            <div className="relative flex items-center gap-2 -ml-1 overflow-hidden w-10 h-4">
+              {[0, 0.25, 0.5].map((delay, i) => (
+                <span
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full bg-current shrink-0"
+                  style={{ animation: `la-pacman-dots 0.9s linear ${delay}s infinite` }}
+                />
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'chasing-dots':
+        return (
+          <div
+            className="relative w-10 h-10"
+            style={{ animation: 'la-spin 1.8s linear infinite' }}
+          >
+            <span
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-current"
+              style={{ animation: 'la-chasing-dot 1.8s ease-in-out infinite' }}
+            />
+            <span
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-current"
+              style={{ animation: 'la-chasing-dot 1.8s ease-in-out -0.9s infinite' }}
+            />
+          </div>
+        );
+
+      case 'wave':
+        return (
+          <div className="flex items-center justify-center gap-1.5 pt-1">
+            {[0, 0.1, 0.2, 0.3, 0.4].map((delay, i) => (
+              <span
+                key={i}
+                className="w-2 h-2 rounded-full bg-current"
+                style={{ animation: `la-wave 1.1s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'equalizer':
+        return (
+          <div className="flex items-center justify-center gap-1 h-8">
+            {[0, 0.12, 0.24, 0.36, 0.48].map((delay, i) => (
+              <span
+                key={i}
+                className="w-1.5 h-7 rounded-full bg-current"
+                style={{ animation: `la-equalizer 0.9s ease-in-out ${delay}s infinite` }}
+              />
+            ))}
+          </div>
+        );
+
+      case 'bar-loader':
+        return (
+          <div className="w-16 h-2.5 rounded-full bg-current/20 overflow-hidden relative">
+            <div
+              className="h-full w-7 rounded-full bg-current"
+              style={{ animation: 'la-bar-slide 1.3s ease-in-out infinite' }}
+            />
+          </div>
+        );
+
+      case 'orbiting-dots':
+        return (
+          <div className="relative w-10 h-10 rounded-full border-2 border-current/20">
+            <div
+              className="absolute inset-0"
+              style={{ animation: 'la-spin 1.1s linear infinite' }}
+            >
+              <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-current shadow-sm" />
+            </div>
+          </div>
+        );
+
+      case 'orbital-spinner':
+        return (
+          <div className="relative w-11 h-11 flex items-center justify-center">
+            <svg className="w-11 h-11 overflow-visible" viewBox="0 0 44 44" fill="none">
+              <g transform="rotate(35 22 22)">
+                <ellipse cx="22" cy="22" rx="18" ry="7" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.75" />
+                <ellipse
+                  cx="22"
+                  cy="22"
+                  rx="18"
+                  ry="7"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeDasharray="24 60"
+                  style={{ transformOrigin: '22px 22px', animation: 'la-spin 1.2s linear infinite' }}
+                />
+              </g>
+              <g transform="rotate(-35 22 22)">
+                <ellipse cx="22" cy="22" rx="18" ry="7" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.75" />
+                <ellipse
+                  cx="22"
+                  cy="22"
+                  rx="18"
+                  ry="7"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeDasharray="24 60"
+                  style={{ transformOrigin: '22px 22px', animation: 'la-spin-reverse 1.2s linear infinite' }}
+                />
+              </g>
+              <circle cx="22" cy="22" r="2.2" fill="currentColor" />
+            </svg>
+          </div>
+        );
+
+      default:
+        return (
+          <div className="w-10 h-10 rounded-full border-[3.5px] border-current/20 border-t-current"
+               style={{ animation: 'la-spin 0.85s linear infinite' }} />
+        );
+    }
+  };
+
+  return (
+    <div
+      className={`inline-flex items-center justify-center ${className}`}
+      style={{ transform: `scale(${scale})` }}
+      aria-label={`Loading (${type})`}
+    >
+      {renderAnimation()}
+    </div>
+  );
+};
+
+export default LoadingAnimation;

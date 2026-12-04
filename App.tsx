@@ -21,6 +21,12 @@ import SalespersonManagementPage from './pages/SalespersonManagementPage';
 import SettingsPage from './pages/SettingsPage';
 import LogoUploader from './components/LogoUploader';
 import ExportPage from './pages/ExportPage';
+import LoadingAnimation, {
+  LoadingAnimationType,
+  getStoredLoadingAnimation,
+  saveLocalLoadingAnimation,
+  isValidLoadingAnimation,
+} from './components/LoadingAnimation';
 
 
 type View = 'allocation' | 'stock' | 'testdrive' | 'matching' | 'stats' | 'sold' | 'settings' | 'users' | 'salespersons' | 'export';
@@ -65,6 +71,7 @@ const App: React.FC = () => {
   const [salespersons, setSalespersons] = useState<Salesperson[]>([]);
   const [allSalespersons, setAllSalespersons] = useState<Salesperson[]>([]);
   const [logo, setLogo] = useState<string | null>(null);
+  const [loadingAnimation, setLoadingAnimation] = useState<LoadingAnimationType>(() => getStoredLoadingAnimation());
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -114,10 +121,19 @@ const App: React.FC = () => {
             if (data.logo) {
                 setLogo(data.logo);
             }
+            if (isValidLoadingAnimation(data.loadingAnimation)) {
+                setLoadingAnimation(data.loadingAnimation);
+                saveLocalLoadingAnimation(data.loadingAnimation);
+            }
         }
     } catch (err) {
         console.error("Failed to fetch logo", err);
     }
+  }, []);
+
+  const handleLoadingAnimationChange = useCallback((animation: LoadingAnimationType) => {
+    setLoadingAnimation(animation);
+    saveLocalLoadingAnimation(animation);
   }, []);
 
   const fetchData = useCallback(async () => {
@@ -704,7 +720,11 @@ const App: React.FC = () => {
   }, [cars, matches]);
 
   if (isAuthLoading) {
-     return <div className="flex justify-center items-center h-screen bg-slate-50 dark:bg-slate-900"><div className="animate-spin rounded-full h-32 w-32 border-b-2 border-sky-600 dark:border-sky-400"></div></div>;
+     return (
+        <div className="flex flex-col justify-center items-center h-screen bg-slate-50 dark:bg-slate-900 gap-5">
+            <LoadingAnimation type={loadingAnimation} size="lg" />
+        </div>
+     );
   }
   
   if (!user) {
@@ -714,9 +734,9 @@ const App: React.FC = () => {
   const renderContent = () => {
     if (isLoading) {
        return (
-        <div className="flex flex-col items-center justify-center p-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600 dark:border-sky-400 mb-4"></div>
-            <div className="text-gray-500 font-medium">Loading data...</div>
+        <div className="flex flex-col items-center justify-center p-16 gap-5">
+            <LoadingAnimation type={loadingAnimation} size="lg" />
+            <div className="text-gray-500 dark:text-gray-400 font-medium">Loading data...</div>
         </div>
        );
     }
@@ -787,9 +807,16 @@ const App: React.FC = () => {
       case 'stats':
         return <StatisticsPage stats={stats} cars={cars} matches={matches} />;
       case 'settings':
-        return <SettingsPage onNavigate={setActiveView} />;
+        return (
+          <SettingsPage
+            onNavigate={setActiveView}
+            token={token || ''}
+            loadingAnimation={loadingAnimation}
+            onLoadingAnimationChange={handleLoadingAnimationChange}
+          />
+        );
       case 'users':
-        return <UserManagementPage token={token} currentUser={{ id: user.id, role: user.role }} onBack={() => setActiveView('settings')} />;
+        return <UserManagementPage token={token} currentUser={{ id: user.id, role: user.role }} onBack={() => setActiveView('settings')} loadingAnimation={loadingAnimation} />;
       case 'salespersons':
         return <SalespersonManagementPage token={token} salespersons={allSalespersons} onDataChange={fetchData} onBack={() => setActiveView('settings')} />;
       case 'export':
