@@ -4,7 +4,7 @@ import { UiThemeType, getStoredUiTheme } from '../lib/uiTheme';
 export type LoadingAnimationType =
   | 'three-dots'
   | 'bouncing-dots'
-  | 'pulse-dots'
+  | 'car-drive'
   | 'square-grid'
   | 'ring-spinner'
   | 'arc-spinner'
@@ -28,7 +28,7 @@ export const DEFAULT_LOADING_ANIMATION: LoadingAnimationType = 'ring-spinner';
 export const LOADING_ANIMATIONS: LoadingAnimationOption[] = [
   { id: 'three-dots', name: 'Three Dots' },
   { id: 'bouncing-dots', name: 'Bouncing Dots' },
-  { id: 'pulse-dots', name: 'Pulse Dots' },
+  { id: 'car-drive', name: 'Car Drive' },
   { id: 'square-grid', name: 'Square Grid' },
   { id: 'ring-spinner', name: 'Ring Spinner' },
   { id: 'arc-spinner', name: 'Arc Spinner' },
@@ -124,16 +124,99 @@ const LoadingAnimation: React.FC<LoadingAnimationProps> = ({
           </div>
         );
 
-      case 'pulse-dots':
+      case 'car-drive':
         return (
-          <div className="flex items-center justify-center gap-2">
-            {[0, 0.25, 0.5].map((delay, i) => (
-              <span
-                key={i}
-                className="w-3 h-3 rounded-full bg-current"
-                style={{ animation: `la-pulse-dots 1.2s ease-in-out ${delay}s infinite` }}
-              />
-            ))}
+          <div className="w-16 flex flex-col items-start justify-end overflow-hidden py-0.5">
+            <div
+              className="w-9 h-[19px]"
+              style={{ animation: 'la-car-drive 1.65s linear infinite' }}
+            >
+              <svg
+                className="w-full h-full"
+                viewBox="0 0 64 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                {/* Car silhouette matching SUV profile */}
+                <path
+                  d="M21 24H42M55 24H58.5C60.2 24 61 22.8 61 20.6V17.4C61 15.3 59.5 14.3 57 13.8L46.2 12L37.8 5.5C36 4.2 33.8 3.8 31 3.8H14.5C11.2 3.8 9 5.5 7.4 8.2L5 12.2C4.2 13.6 3.8 15.2 3.8 17.2V21.2C3.8 23 5 24 7 24H8"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Wheel arches */}
+                <path
+                  d="M8 24A6.5 6.5 0 0 1 21 24"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M42 24A6.5 6.5 0 0 1 55 24"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                {/* Side windows & B-pillar */}
+                <path
+                  d="M12 7.2H33L42.5 12.2H13.5C11.5 12.2 10.8 11 11.4 9.2L12 7.2Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M25.5 7.2V12.2"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                {/* Door handles & headlight */}
+                <path
+                  d="M16 15H20M28 15H32"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M55.5 15.4H60.2C59.8 17.5 58.4 18 56.4 17.6C55.8 17.4 55.5 16.5 55.5 15.4Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                {/* Rear & Front wheels */}
+                <circle
+                  cx="14.5"
+                  cy="24.2"
+                  r="4.7"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                />
+                <circle
+                  cx="14.5"
+                  cy="24.2"
+                  r="1.9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle
+                  cx="48.5"
+                  cy="24.2"
+                  r="4.7"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                />
+                <circle
+                  cx="48.5"
+                  cy="24.2"
+                  r="1.9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              </svg>
+            </div>
+            <div className="w-full h-[3.5px] rounded-full bg-current mt-0.5" />
           </div>
         );
 

@@ -9,7 +9,7 @@ const UI_THEME_KEY = 'app_ui_theme';
 const ALLOWED_ANIMATIONS = new Set([
   'three-dots',
   'bouncing-dots',
-  'pulse-dots',
+  'car-drive',
   'square-grid',
   'ring-spinner',
   'arc-spinner',
